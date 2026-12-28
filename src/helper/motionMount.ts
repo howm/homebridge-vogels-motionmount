@@ -447,11 +447,16 @@ async function readPositionPresets(log: Logging): Promise<PositionPreset[]> {
 
     // First two chars for active/inactive preset (01: active, 00: inactive)
     if (presetHex.slice(0, 2) === '01') {
+      // The mount pads its fixed-width names with spaces, which HAP rejects.
+      const label = Buffer.from(presetHex.substring(10), 'hex')
+        .toString('utf8')
+        .trim();
+      if (!label) continue;
+
       positionPresets.push({
         // 2-9 chars contain the position (2-5 hex signed wall distance and 6-9 hex signed orientation)
         hexPosition: presetHex.slice(2, 10),
-        // 10-end contain the utf8 preset label
-        label: Buffer.from(presetHex.substring(10), 'hex').toString('utf8'),
+        label,
       });
     }
   }
