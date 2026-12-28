@@ -73,6 +73,8 @@ Like many others I encountered disconnection issues with the builtin bluetooth o
 
 `v2.x.x` requires Homebridge `^2.0.0` and Node.js `^22` or `^24`. Stay on `v1.2.0` if you are still running Homebridge 1.x. Beyond the platform bump, it reworks the Bluetooth layer: no connection is reused between commands, commands are serialised and retried, superseded moves are dropped, and command failures are reported in the log rather than to HomeKit.
 
+The plugin now trims leading and trailing spaces from preset names and skips presets with blank names. If the mount padded a name with spaces, the input may reappear in HomeKit under its trimmed name after the next refresh.
+
 `v1.x.x` is not backward compatible with `v0.x.x`. Last versions use a TV accessory where `v0.x.x` use switches.
 
 Prior to `v1.1.0` upgrading from `v0.x.x` to `v1.x.x` require to remove the `~/.homebridge/persist` (or `Menu -> Help -> Reset Connection` with Hoobs).
